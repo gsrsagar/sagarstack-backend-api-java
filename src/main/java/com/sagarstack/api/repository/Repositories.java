@@ -14,22 +14,21 @@ public class Repositories {
     }
     public interface CourseRepo extends JpaRepository<CourseEntity, UUID> {}
     public interface SubjectRepo extends JpaRepository<SubjectEntity, UUID> {
-        List<SubjectEntity> findByCourseIdOrderByOrderIndexAsc(UUID courseId);
-        void deleteByCourseId(UUID courseId);
+        List<SubjectEntity> findByCourseIdOrderBySortOrderAsc(UUID courseId);
     }
-    public interface ModuleRepo extends JpaRepository<ModuleEntity, UUID> {
-        List<ModuleEntity> findByCourseIdOrderByOrderIndexAsc(UUID courseId);
-        List<ModuleEntity> findBySubjectIdOrderByOrderIndexAsc(UUID subjectId);
-        void deleteByCourseId(UUID courseId);
-        void deleteBySubjectId(UUID subjectId);
+    public interface CourseModuleRepo extends JpaRepository<CourseModuleEntity, UUID> {
+        List<CourseModuleEntity> findBySubjectIdOrderBySortOrderAsc(UUID subjectId);
     }
-    public interface TopicRepo extends JpaRepository<TopicEntity, UUID> {
-        List<TopicEntity> findByModuleIdOrderByOrderIndexAsc(UUID moduleId);
-        void deleteByModuleId(UUID moduleId);
+    public interface ModuleTopicRepo extends JpaRepository<ModuleTopicEntity, UUID> {
+        List<ModuleTopicEntity> findByModuleIdOrderBySortOrderAsc(UUID moduleId);
+    }
+    public interface ModuleLinkRepo extends JpaRepository<ModuleLinkEntity, UUID> {
+        List<ModuleLinkEntity> findByModuleIdOrderBySortOrderAsc(UUID moduleId);
     }
     public interface EnrollmentRepo extends JpaRepository<EnrollmentEntity, UUID> {
         boolean existsByUserIdAndCourseId(UUID userId, UUID courseId);
         List<EnrollmentEntity> findByUserId(UUID userId);
+        Optional<EnrollmentEntity> findByUserIdAndCourseId(UUID userId, UUID courseId);
     }
     public interface MentorProfileRepo extends JpaRepository<MentorProfileEntity, UUID> {}
     public interface MentorshipBookingRepo extends JpaRepository<MentorshipBookingEntity, UUID> {}

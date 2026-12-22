@@ -1,5 +1,4 @@
 C:\Users\user\Documents\Senak 360\Spring Boot Projects\springboot-sagarstack\sagarstack-api-java\src\main\java\com\sagarstack\api\client\CoreFeignClient.java
-C:\Users\user\Documents\Senak 360\Spring Boot Projects\springboot-sagarstack\sagarstack-api-java\src\main\java\com\sagarstack\api\controller\AdminCoursesController.java
 C:\Users\user\Documents\Senak 360\Spring Boot Projects\springboot-sagarstack\sagarstack-api-java\src\main\java\com\sagarstack\api\controller\AppsController.java
 C:\Users\user\Documents\Senak 360\Spring Boot Projects\springboot-sagarstack\sagarstack-api-java\src\main\java\com\sagarstack\api\controller\AuthController.java
 C:\Users\user\Documents\Senak 360\Spring Boot Projects\springboot-sagarstack\sagarstack-api-java\src\main\java\com\sagarstack\api\controller\CoreController.java
@@ -7,6 +6,7 @@ C:\Users\user\Documents\Senak 360\Spring Boot Projects\springboot-sagarstack\sag
 C:\Users\user\Documents\Senak 360\Spring Boot Projects\springboot-sagarstack\sagarstack-api-java\src\main\java\com\sagarstack\api\controller\EventsController.java
 C:\Users\user\Documents\Senak 360\Spring Boot Projects\springboot-sagarstack\sagarstack-api-java\src\main\java\com\sagarstack\api\controller\MembershipController.java
 C:\Users\user\Documents\Senak 360\Spring Boot Projects\springboot-sagarstack\sagarstack-api-java\src\main\java\com\sagarstack\api\controller\MentorshipController.java
+C:\Users\user\Documents\Senak 360\Spring Boot Projects\springboot-sagarstack\sagarstack-api-java\src\main\java\com\sagarstack\api\dto\CourseDtos.java
 C:\Users\user\Documents\Senak 360\Spring Boot Projects\springboot-sagarstack\sagarstack-api-java\src\main\java\com\sagarstack\api\infrastructure\LocalLoadBalancer.java
 C:\Users\user\Documents\Senak 360\Spring Boot Projects\springboot-sagarstack\sagarstack-api-java\src\main\java\com\sagarstack\api\infrastructure\OpenApiConfig.java
 C:\Users\user\Documents\Senak 360\Spring Boot Projects\springboot-sagarstack\sagarstack-api-java\src\main\java\com\sagarstack\api\infrastructure\RateLimitingFilter.java

@@ -9,6 +9,10 @@ import java.util.UUID;
 
 public class Models {
 
+    public enum CourseLevel { FRESHER, EXPERIENCED }
+    public enum ModuleStatus { NOT_COMPLETED, RESERVED, COMPLETED }
+    public enum ModuleLinkType { YOUTUBE, GITHUB }
+
     @Entity @Table(name = "users")
     public static class UserEntity {
         @Id @GeneratedValue(strategy = GenerationType.UUID) public UUID id;
@@ -30,55 +34,82 @@ public class Models {
         public String description;
         public BigDecimal price = BigDecimal.ZERO;
         public String status = "PUBLISHED";
-        public String level = "FRESHER"; // FRESHER, EXPERIENCE
+        @Enumerated(EnumType.STRING) public CourseLevel level = CourseLevel.FRESHER;
         public UUID instructorId;
+
+        @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true)
+        @OrderBy("sortOrder ASC")
+        public List<SubjectEntity> subjects = new ArrayList<>();
     }
 
     @Entity @Table(name = "subjects")
     public static class SubjectEntity {
         @Id @GeneratedValue(strategy = GenerationType.UUID) public UUID id;
-        @Column(nullable = false) public UUID courseId;
+
+        @ManyToOne(fetch = FetchType.LAZY)
+        @JoinColumn(name = "course_id", nullable = false)
+        public CourseEntity course;
+
         @Column(nullable = false) public String title;
         public String description;
-        public int orderIndex = 0;
+        public int sortOrder = 0;
+
+        @OneToMany(mappedBy = "subject", cascade = CascadeType.ALL, orphanRemoval = true)
+        @OrderBy("sortOrder ASC")
+        public List<CourseModuleEntity> modules = new ArrayList<>();
     }
 
-    @Entity @Table(name = "modules")
-    public static class ModuleEntity {
+    @Entity @Table(name = "course_modules")
+    public static class CourseModuleEntity {
         @Id @GeneratedValue(strategy = GenerationType.UUID) public UUID id;
-        @Column(nullable = false) public UUID courseId;
-        public UUID subjectId;
+
+        @ManyToOne(fetch = FetchType.LAZY)
+        @JoinColumn(name = "subject_id", nullable = false)
+        public SubjectEntity subject;
+
         @Column(nullable = false) public String title;
         public String description;
-        public int orderIndex = 0;
-        public String status = "NOT_COMPLETED"; // COMPLETED (green), NOT_COMPLETED (yellow), RESERVED
-        public String level = "FRESHER"; // FRESHER, EXPERIENCE
+        public int sortOrder = 0;
+        @Enumerated(EnumType.STRING) public ModuleStatus status = ModuleStatus.NOT_COMPLETED;
+        @Enumerated(EnumType.STRING) public CourseLevel level = CourseLevel.FRESHER;
 
-        @ElementCollection(fetch = FetchType.EAGER)
-        @CollectionTable(name = "module_youtube_links", joinColumns = @JoinColumn(name = "module_id"))
-        @Column(name = "url", length = 512)
-        public List<String> youtubeLinks;
+        @OneToMany(mappedBy = "module", cascade = CascadeType.ALL, orphanRemoval = true)
+        @OrderBy("sortOrder ASC")
+        public List<ModuleTopicEntity> topics = new ArrayList<>();
 
-        @ElementCollection(fetch = FetchType.EAGER)
-        @CollectionTable(name = "module_github_links", joinColumns = @JoinColumn(name = "module_id"))
-        @Column(name = "url", length = 512)
-        public List<String> githubLinks;
-
-        @Transient
-        public String getStatusColor() {
-            if ("COMPLETED".equalsIgnoreCase(status)) return "green";
-            if ("NOT_COMPLETED".equalsIgnoreCase(status)) return "yellow";
-            return "gray";
-        }
+        @OneToMany(mappedBy = "module", cascade = CascadeType.ALL, orphanRemoval = true)
+        @OrderBy("sortOrder ASC")
+        public List<ModuleLinkEntity> links = new ArrayList<>();
     }
 
-    @Entity @Table(name = "topics")
-    public static class TopicEntity {
+    @Entity @Table(name = "module_topics")
+    public static class ModuleTopicEntity {
         @Id @GeneratedValue(strategy = GenerationType.UUID) public UUID id;
-        @Column(nullable = false) public UUID moduleId;
+
+        @ManyToOne(fetch = FetchType.LAZY)
+        @JoinColumn(name = "module_id", nullable = false)
+        public CourseModuleEntity module;
+
         @Column(nullable = false) public String title;
         public String description;
-        public int orderIndex = 0;
+        public int sortOrder = 0;
+    }
+
+    @Entity @Table(name = "module_links")
+    public static class ModuleLinkEntity {
+        @Id @GeneratedValue(strategy = GenerationType.UUID) public UUID id;
+
+        @ManyToOne(fetch = FetchType.LAZY)
+        @JoinColumn(name = "module_id", nullable = false)
+        public CourseModuleEntity module;
+
+        @Enumerated(EnumType.STRING)
+        @Column(nullable = false)
+        public ModuleLinkType type;
+
+        public String title;
+        @Column(nullable = false, length = 512) public String url;
+        public int sortOrder = 0;
     }
 
     @Entity @Table(name = "enrollments")
