@@ -1,4 +1,5 @@
 C:\Users\user\Documents\Senak 360\Spring Boot Projects\springboot-sagarstack\sagarstack-api-java\src\main\java\com\sagarstack\api\client\CoreFeignClient.java
+C:\Users\user\Documents\Senak 360\Spring Boot Projects\springboot-sagarstack\sagarstack-api-java\src\main\java\com\sagarstack\api\controller\AdminCoursesController.java
 C:\Users\user\Documents\Senak 360\Spring Boot Projects\springboot-sagarstack\sagarstack-api-java\src\main\java\com\sagarstack\api\controller\AppsController.java
 C:\Users\user\Documents\Senak 360\Spring Boot Projects\springboot-sagarstack\sagarstack-api-java\src\main\java\com\sagarstack\api\controller\AuthController.java
 C:\Users\user\Documents\Senak 360\Spring Boot Projects\springboot-sagarstack\sagarstack-api-java\src\main\java\com\sagarstack\api\controller\CoreController.java
@@ -15,3 +16,4 @@ C:\Users\user\Documents\Senak 360\Spring Boot Projects\springboot-sagarstack\sag
 C:\Users\user\Documents\Senak 360\Spring Boot Projects\springboot-sagarstack\sagarstack-api-java\src\main\java\com\sagarstack\api\security\JwtAuthFilter.java
 C:\Users\user\Documents\Senak 360\Spring Boot Projects\springboot-sagarstack\sagarstack-api-java\src\main\java\com\sagarstack\api\security\JwtService.java
 C:\Users\user\Documents\Senak 360\Spring Boot Projects\springboot-sagarstack\sagarstack-api-java\src\main\java\com\sagarstack\api\security\SecurityConfig.java
+C:\Users\user\Documents\Senak 360\Spring Boot Projects\springboot-sagarstack\sagarstack-api-java\src\main\java\com\sagarstack\api\service\CourseService.java

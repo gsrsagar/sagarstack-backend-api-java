@@ -3,6 +3,8 @@ package com.sagarstack.api.model;
 import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 public class Models {
@@ -28,7 +30,55 @@ public class Models {
         public String description;
         public BigDecimal price = BigDecimal.ZERO;
         public String status = "PUBLISHED";
+        public String level = "FRESHER"; // FRESHER, EXPERIENCE
         public UUID instructorId;
+    }
+
+    @Entity @Table(name = "subjects")
+    public static class SubjectEntity {
+        @Id @GeneratedValue(strategy = GenerationType.UUID) public UUID id;
+        @Column(nullable = false) public UUID courseId;
+        @Column(nullable = false) public String title;
+        public String description;
+        public int orderIndex = 0;
+    }
+
+    @Entity @Table(name = "modules")
+    public static class ModuleEntity {
+        @Id @GeneratedValue(strategy = GenerationType.UUID) public UUID id;
+        @Column(nullable = false) public UUID courseId;
+        public UUID subjectId;
+        @Column(nullable = false) public String title;
+        public String description;
+        public int orderIndex = 0;
+        public String status = "NOT_COMPLETED"; // COMPLETED (green), NOT_COMPLETED (yellow), RESERVED
+        public String level = "FRESHER"; // FRESHER, EXPERIENCE
+
+        @ElementCollection(fetch = FetchType.EAGER)
+        @CollectionTable(name = "module_youtube_links", joinColumns = @JoinColumn(name = "module_id"))
+        @Column(name = "url", length = 512)
+        public List<String> youtubeLinks;
+
+        @ElementCollection(fetch = FetchType.EAGER)
+        @CollectionTable(name = "module_github_links", joinColumns = @JoinColumn(name = "module_id"))
+        @Column(name = "url", length = 512)
+        public List<String> githubLinks;
+
+        @Transient
+        public String getStatusColor() {
+            if ("COMPLETED".equalsIgnoreCase(status)) return "green";
+            if ("NOT_COMPLETED".equalsIgnoreCase(status)) return "yellow";
+            return "gray";
+        }
+    }
+
+    @Entity @Table(name = "topics")
+    public static class TopicEntity {
+        @Id @GeneratedValue(strategy = GenerationType.UUID) public UUID id;
+        @Column(nullable = false) public UUID moduleId;
+        @Column(nullable = false) public String title;
+        public String description;
+        public int orderIndex = 0;
     }
 
     @Entity @Table(name = "enrollments")
